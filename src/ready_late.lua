@@ -28,7 +28,7 @@ function mod.SetAnimationWrap(base,args)
         return base(args)
     end
 
-    if game.MapState.BabyPolymorph then
+    if game.MapState and game.MapState.BabyPolymorph then
         local dress = mod.GetCurrentDress()
         local modDressData = mod.GetModDressData()
         local dressData = modDressData[dress]

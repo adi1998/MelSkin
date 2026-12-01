@@ -62,7 +62,7 @@ end)
 function mod.GetDressGrannyTexture(inputDress)
     local modDressData = mod.GetModDressData()
     if modDressData[inputDress] ~= nil then
-        if game.MapState.BabyPolymorph then
+        if game.MapState and game.MapState.BabyPolymorph then
             return modDressData[inputDress].ChildGrannyTexture or ""
         else
             return modDressData[inputDress].GrannyTexture or ""
@@ -76,6 +76,9 @@ function mod.LoadSkinPackages()
 end
 
 function mod.SetupExtraAnimations(dress)
+    if not game.MapState then
+        return
+    end
     local laurelCindersSpawner = "LaurelCindersSpawner"
     local modDressData = mod.GetModDressData()
     if dress and modDressData[dress] and modDressData[dress].LaurelCinderHue then

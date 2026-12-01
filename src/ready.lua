@@ -179,9 +179,6 @@ end)
 
 modutil.mod.Path.Wrap("SetupMap", function(base)
     mod.LoadSkinPackages()
-    for characterName, _ in pairs(CharacterData) do
-        game.GameState.CustomCharacterFavoriteDressList[characterName] = game.GameState.CustomCharacterFavoriteDressList[characterName] or {}
-    end
     base()
 end)
 

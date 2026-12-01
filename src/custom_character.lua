@@ -44,14 +44,19 @@ public.RegisterCustomCharacter = function (characterName, dressData, dressOrder,
 
     local env = envy.getfenv(2)
 	local guid = (env and env._PLUGIN and env._PLUGIN.guid) or (_PLUGIN and _PLUGIN.guid)
+    local internalCharacterName = guid .. characterName
     print("Registering custom character from", guid, ":", characterName)
-    CharacterData[guid .. characterName] = {
-        Name = guid .. characterName,
+    CharacterData[internalCharacterName] = {
+        Name = internalCharacterName,
         DressData = dressData,
         DressOrder = dressOrder,
         IsActiveFunction = isActiveFunction,
         MenuCameraParams = menuCameraParams
     }
+    if game.GameState then
+        game.GameState[_PLUGIN.guid .. "CostumeViewRecord"][internalCharacterName] = game.GameState[_PLUGIN.guid .. "CostumeViewRecord"][internalCharacterName] or {}
+        game.GameState.CustomCharacterFavoriteDressList[internalCharacterName] = game.GameState.CustomCharacterFavoriteDressList[internalCharacterName] or {}
+    end
 end
 
 function mod.GetCustomCharacterData()

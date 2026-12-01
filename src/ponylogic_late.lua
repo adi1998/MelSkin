@@ -3,7 +3,7 @@ function mod.PopulatePonyMenuData()
     if mod.ponyMenu ~= nil and mod.ponyMenu.CommandData ~= nil then
         table.insert(mod.ponyMenu.CommandData, mod.DressCommandData)
     end
-    ModUtil.Table.Merge(game.ScreenData, mod.DressScreenData)
+    modutil.mod.Table.Merge(game.ScreenData, mod.DressScreenData)
 end
 
 mod.PopulatePonyMenuData()

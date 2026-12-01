@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Fix crash when starting a new game if custom character skin data has been registered.
+
 ## [1.22.0] - 2026-11-22
 
 - Minor update for MultiDressHelper support.

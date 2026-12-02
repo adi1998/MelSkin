@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Add low res (720p) texture packages.
+
 ## [1.22.1] - 2026-12-01
 
 - Fix crash when starting a new game if custom character skin data has been registered.

@@ -1,7 +1,7 @@
 local guiPortraitsVFXFile = rom.path.combine(rom.paths.Content(), "Game\\Animations\\GUI_Portraits_VFX.sjson")
 local guiScreensVFXFile = rom.path.combine(rom.paths.Content(), "Game\\Animations\\GUI_Screens_VFX.sjson")
 local guiFile = rom.path.combine(rom.paths.Content(), "Game\\Obstacles\\GUI.sjson")
-local modPortraitPrefix = "zerp-MelSkinPortraits\\"
+local modPortraitPrefix = _PLUGIN.guid .. "Portraits"
 
 mod.BoonSelectAnims = {
     {
@@ -215,8 +215,9 @@ sjson.hook(guiPortraitsVFXFile, function(data)
         if origfilename ~= nil then
             for dress, dressData in pairs(mod.DressData) do
                 if dressData.Portraits ~= nil and dressData.Portraits[origfilename] then
+                    local path_prefix = dressData.PathPrefix or modPortraitPrefix
                     local newname = dress .. "_" .. origname
-                    local newfilepath = modPortraitPrefix .. dress .. "\\" .. origfilename
+                    local newfilepath = path_prefix .. "\\" .. dress .. "\\" .. origfilename
                     local newentry = game.DeepCopyTable(entry)
                     newentry.Name = newname
                     newentry.FilePath = newfilepath
@@ -232,15 +233,16 @@ sjson.hook(guiPortraitsVFXFile, function(data)
     for zagPortraitName, fileNames in pairs(mod.ZagMelMap) do
         for dress, dressData in pairs(mod.DressData) do
             if dressData.Portraits ~= nil and dressData.Portraits[fileNames[1]] ~= nil then
+                local path_prefix = dressData.PathPrefix or modPortraitPrefix
                 local newSubPortrait = game.DeepCopyTable(zagIn)
 
                 local newPortrait = game.DeepCopyTable(mod.ZagMelCombinedTemplate)
                 newPortrait.Name = dress .. zagPortraitName
-                newPortrait.FilePath = modPortraitPrefix .. dress .. "\\" .. fileNames[1]
+                newPortrait.FilePath = path_prefix .. "\\" .. dress .. "\\" .. fileNames[1]
                 newPortrait.CreateAnimations[1].Name = newPortrait.Name .. "SubPortraitIn"
 
                 newSubPortrait.Name = newPortrait.CreateAnimations[1].Name
-                newSubPortrait.FilePath = modPortraitPrefix .. fileNames[2]
+                newSubPortrait.FilePath = modPortraitPrefix .. "\\" .. fileNames[2]
                 newSubPortrait.ChainTo = newPortrait.Name .. "SubPortraitLoop"
 
                 local newSubPortraitLoop = game.DeepCopyTable(zagLoop)
@@ -283,8 +285,9 @@ sjson.hook(guiScreensVFXFile, function (data)
         local origname = entry.Name
         for dress,dressData in pairs(mod.DressData) do
             if dressData.BoonPortrait then
+                local path_prefix = dressData.PathPrefix or modPortraitPrefix
                 local newname = dress .. "_" .. origname
-                local newfilepath = modPortraitPrefix .. dress .. "\\" .. "BoonSelectMelIn0015"
+                local newfilepath = path_prefix .. "\\" .. dress .. "\\" .. "BoonSelectMelIn0015"
                 local newentry = game.DeepCopyTable(entry)
                 newentry.Name = newname
                 if origname == "BoonSelectMelIn" or true then

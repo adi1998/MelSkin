@@ -117,7 +117,6 @@ local function on_ready()
 
     import 'data.lua'
     import 'setupdata.lua'
-    import 'sjson.lua'
     import 'obstacle.lua'
     import 'ready.lua'
     import "ponylogic_late.lua"
@@ -149,6 +148,8 @@ end
 local function on_ready_late()
     if config.enabled == false then return end
     import "ready_late.lua"
+    -- create animation entries after all the external dresses have been added
+    import 'sjson.lua'
 end
 
 local function on_reload_late()

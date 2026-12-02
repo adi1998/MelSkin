@@ -9,7 +9,7 @@ local public = {}
 --    ---@return table c helpful description
 --    function public.do_stuff(a, b) end
 
----@param dressdata table DressData containing GrannyTexture field, other fields are not supported
+---@param dressdata table Dress data to be added, check mod.DressData in data.lua for format, needs PathPrefix field for custom portrait swap support.
 ---@param packages table list of package/s for the skin/s
 function public.AddEntriesToDressData(dressdata, packages) end
 

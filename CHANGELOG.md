@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [1.23.0] - 2026-12-02
+
 - Add low res (720p) texture packages.
 
 ## [1.22.1] - 2026-12-01
@@ -212,7 +214,8 @@
 
 - First version of the mod!
 
-[unreleased]: https://github.com/adi1998/MelSkin/compare/1.22.1...HEAD
+[unreleased]: https://github.com/adi1998/MelSkin/compare/1.23.0...HEAD
+[1.23.0]: https://github.com/adi1998/MelSkin/compare/1.22.1...1.23.0
 [1.22.1]: https://github.com/adi1998/MelSkin/compare/1.22.0...1.22.1
 [1.22.0]: https://github.com/adi1998/MelSkin/compare/1.21.1...1.22.0
 [1.21.1]: https://github.com/adi1998/MelSkin/compare/1.19.1...1.21.1

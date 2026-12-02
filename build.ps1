@@ -14,7 +14,7 @@ deppth2 hpk -s .\textures\obstacles -t .\data\720p\zerp-MelSkinObstacles -lR
 
 mkdir data/Custom -force
 cp data/None.png data/Custom/custom.png
-python build_pkg.py -s .\data\Custom -t .\data\zerp-MelSkinCustom
+deppth2 hpk-3d -s .\data\Custom -t .\data\zerp-MelSkinCustom
 
 rm -force -recurse data/zerp-MelSkinPortraits -ErrorAction SilentlyContinue
 rm -force -recurse data/720p/zerp-MelSkinPortraits -ErrorAction SilentlyContinue

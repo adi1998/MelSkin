@@ -3,13 +3,12 @@ param([switch]$local)
 if ($local) {
     deppth2 hpk -c BC7 -s .\textures\portraits -t .\data\zerp-MelSkinPortraits
     deppth2 hpk -c BC7 -s .\textures\portraits -t .\data\720p\zerp-MelSkinPortraits -lR
-    
 }
 
 deppth2 hpk-3d -s .\textures\skins -t .\data\zerp-MelSkin
 
-deppth2 hpk -s .\textures\obstacles -t .\data\zerp-MelSkinObstacles
-deppth2 hpk -s .\textures\obstacles -t .\data\720p\zerp-MelSkinObstacles -lR
+deppth2 hpk -c BC7 -s .\textures\obstacles -t .\data\zerp-MelSkinObstacles
+deppth2 hpk -c BC7 -s .\textures\obstacles -t .\data\720p\zerp-MelSkinObstacles -lR
 
 mkdir data/Custom -force
 cp data/None.png data/Custom/custom.png

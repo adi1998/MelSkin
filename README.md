@@ -14,7 +14,7 @@ While the mod has been tested decently well it is recommended to backup your sav
 
 ## Usage
 
-NEW: The menu can now also be opened from Crossroads by interacting with Arachne's silk stand in the training grounds or the shelf/cabinet in Melinoe's tent.
+The menu can be opened from Crossroads by interacting with Arachne's silk stand in the training grounds or the shelf/cabinet in Melinoe's tent.
 
 <div style="display: flex; justify-content: space-between;">
   <img src="images/ShelfInteract.png" alt="ShelfInteract" width="49.7%">
@@ -23,7 +23,7 @@ NEW: The menu can now also be opened from Crossroads by interacting with Arachne
 
 <br>
 
-Use the Imgui menu (default toggle keybind: INSERT) or PonyMenu(new submenu in inventory) to select the dress.
+You can also use the Imgui menu (default toggle keybind: INSERT) or PonyMenu(new submenu in inventory) to select the dress anytime.
 
 Favorites are only available through the ingame menu.
 

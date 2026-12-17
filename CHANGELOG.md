@@ -7,7 +7,7 @@
 
 ### Dev
 
-- Add mimimal custom portrait support for external skins.
+- Add minimal custom portrait support for external skins.
 
 ## [1.23.0] - 2026-12-02
 

@@ -49,7 +49,7 @@ Favorites are only available through the ingame menu.
 
 ## Color selector
 
-A color selector to allow modifying various apects of the texture. Only works with the ImGui menu (default toggle keybind: INSERT).
+A color selector to allow modifying various aspects of the texture. Only works with the ImGui menu (default toggle keybind: INSERT).
 
 To activate, select `Custom` in the Dress drop-down and edit the color/hue of the components and hit Apply. You can also use this menu to save/load presets.
 
@@ -60,7 +60,7 @@ To activate, select `Custom` in the Dress drop-down and edit the color/hue of th
 
 <br>
 
-Includes support for selecting a random preset on run start. `Custom` should be favorited in the PonyMenu UI if there are other favorites selected.
+Includes support for selecting a random preset on run start. `Custom` should be favorited if there are other favorites selected.
 
 <div style="display: flex; justify-content: space-between;">
   <img src="images/colorslider/3.png" alt="3" width="49.7%">

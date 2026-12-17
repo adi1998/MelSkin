@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+- Add laurel crown and feet hue customization for `Custom` skin builder.
+- Fix presets saving/loading being broken.
+
 ### Dev
 
 - Add mimimal custom portrait support for external skins.

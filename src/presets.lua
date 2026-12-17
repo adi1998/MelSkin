@@ -18,6 +18,12 @@ mod.PresetTable =
         },
         Arm = {
             Hue = 0, -- 0-360
+        },
+        Feet = {
+            Hue = 0,
+        },
+        Crown = {
+            Hue = 0,
         }
     }
 }

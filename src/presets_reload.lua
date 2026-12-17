@@ -63,21 +63,30 @@ function mod.ReloadCustomTexture(lastApplied)
         colorMapPath = colorMapScriptPath
     end
     local colorMapCommand = driveLetter .. ": & cd \"" .. _PLUGIN.plugins_data_mod_folder_path .. "\" & " .. colorMapPath .. " --path \"" .. _PLUGIN.plugins_data_mod_folder_path .. "\" "
-    local rgbCommand = colorMapCommand
+    local gradient_mid_point = 110
+    local dress_img = "dress.png"
+    if config.bright_dress then
+        gradient_mid_point = 130
+        dress_img = "dress-bright.png"
+    end
+    local rgbCommand = colorMapCommand .. " --target_folder Custom --target_image custom.png --pkg_name " .. _PLUGIN.guid .. "Custom"
     if config.custom_dress_color and config.custom_dress then
-        rgbCommand = rgbCommand .. " --dress " .. tostring(config.dresscolor.r) .. "," .. tostring(config.dresscolor.g) .. "," .. tostring(config.dresscolor.b)
+        rgbCommand = rgbCommand .. " --gradient " .. dress_img .. " " .. gradient_mid_point .. " " .. config.dresscolor.r .. " " .. config.dresscolor.g .. " " .. config.dresscolor.b
     end
     if config.custom_hair_color then
-        rgbCommand = rgbCommand .. " --hair " .. tostring(config.haircolor.r) .. "," .. tostring(config.haircolor.g) .. "," .. tostring(config.haircolor.b)
+        rgbCommand = rgbCommand .." --gradient hair.png " .. 166 .. " " .. config.haircolor.r .. " " .. config.haircolor.g .. " " .. config.haircolor.b
     end
     if config.custom_dress and not config.custom_dress_color then
         rgbCommand = rgbCommand .. " --base " .. config.custom_dress_base
     end
     if config.custom_arm_color then
-        rgbCommand = rgbCommand .. " --arm " .. tostring(config.arm_hue)
+        rgbCommand = rgbCommand .. " --hue arm.png " .. config.arm_hue
     end
-    if config.bright_dress then
-        rgbCommand = rgbCommand .. " --bright "
+    if config.custom_feet_color then
+        rgbCommand = rgbCommand .. " --hue_with_mask None.png " .. config.feet_hue .. " feet_mask.png"
+    end
+    if config.custom_crown_color then
+        rgbCommand = rgbCommand .. " --hue crown.png " .. config.crown_hue
     end
     print("running", rgbCommand)
     local handle = os.execute(rgbCommand)

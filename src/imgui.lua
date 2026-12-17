@@ -3,18 +3,28 @@
 
 local previousConfig = game.DeepCopyTable(configCopy)
 
-print(mod.dump(previousConfig))
-
 local r, g, b = 202/255, 105/255, 28/255
 local h, s, v = rom.ImGui.ColorConvertRGBtoHSV(r, g, b)
 
-local text_hsv = { 130/360, 56/100, 89/100 }
-local back_hsv = { 160/360, 64/100, 38/100 }
+local arm_text_hsv = { 130/360, 56/100, 89/100 }
+local arm_back_hsv = { 160/360, 64/100, 38/100 }
+
+local feet_text_hsv = {25/360, 63/100, 0/100}
+local feet_back_hsv = {25/360, 63/100, 75/100}
+
+local crown_text_hsv = {0/360, 95/100, 0/100}
+local crown_back_hsv = {36/360, 82/100, 78/100}
 
 local zoom = false
 
 local presetNameBuffer = ""
 local prevPresetBuffer = ""
+
+local custom_skin_build_status = ""
+
+function round(num)
+    return num >= 0 and math.floor(num + 0.5) or math.ceil(num - 0.5)
+end
 
 rom.gui.add_imgui(function()
     if rom.ImGui.Begin("Dress Selector") then
@@ -48,6 +58,12 @@ function writeColors()
     config.haircolor.b = previousConfig.haircolor.b
 
     config.arm_hue = previousConfig.arm_hue
+    config.feet_hue = previousConfig.feet_hue
+    config.crown_hue = previousConfig.crown_hue
+end
+
+function readColors()
+    previousConfig = game.DeepCopyTable(configCopy)
 end
 
 function drawMenu()
@@ -97,9 +113,12 @@ function drawMenu()
         end
 
         if config.custom_dress_color and config.custom_dress then
-            rom.ImGui.PushStyleColor(rom.ImGuiCol.FrameBg , previousConfig.dresscolor.r/255, previousConfig.dresscolor.g/255, previousConfig.dresscolor.b/255, 1)
-            rom.ImGui.InputText("###dresspreview", "", 1)
-            rom.ImGui.PopStyleColor(1)
+            local value, selected = rom.ImGui.ColorEdit3("###dress_color_picker", {previousConfig.dresscolor.r/255, previousConfig.dresscolor.g/255, previousConfig.dresscolor.b/255})
+            if selected then
+                previousConfig.dresscolor.r = round(value[1] * 255)
+                previousConfig.dresscolor.g = round(value[2] * 255)
+                previousConfig.dresscolor.b = round(value[3] * 255)
+            end
 
             rom.ImGui.SameLine()
 
@@ -108,24 +127,6 @@ function drawMenu()
                 config.bright_dress = value
                 previousConfig.bright_dress = value
             end
-
-            value, selected = rom.ImGui.SliderInt("###R1", previousConfig.dresscolor.r, 0, 255, '%d%')
-            if selected then
-                previousConfig.dresscolor.r = value
-            end
-            rom.ImGui.SameLine(); rom.ImGui.Text("R")
-
-            value, selected = rom.ImGui.SliderInt("###G1", previousConfig.dresscolor.g, 0, 255, '%d%')
-            if selected then
-                previousConfig.dresscolor.g = value
-            end
-            rom.ImGui.SameLine(); rom.ImGui.Text("G")
-
-            value, selected = rom.ImGui.SliderInt("###B1", previousConfig.dresscolor.b, 0, 255, '%d%')
-            if selected then
-                previousConfig.dresscolor.b = value
-            end
-            rom.ImGui.SameLine(); rom.ImGui.Text("B")
         end
     
         if not config.custom_dress_color and config.custom_dress then
@@ -149,27 +150,12 @@ function drawMenu()
             previousConfig.custom_hair_color = value
         end
         if config.custom_hair_color then
-            rom.ImGui.PushStyleColor(rom.ImGuiCol.FrameBg , previousConfig.haircolor.r/255, previousConfig.haircolor.g/255, previousConfig.haircolor.b/255, 1)
-            rom.ImGui.InputText("###hairpreview", "", 1)
-            rom.ImGui.PopStyleColor(1)
-
-            value, selected = rom.ImGui.SliderInt("###R2", previousConfig.haircolor.r, 0, 255, '%d%')
+            local value, selected = rom.ImGui.ColorEdit3("###hair_color_picker", {previousConfig.haircolor.r/255, previousConfig.haircolor.g/255, previousConfig.haircolor.b/255})
             if selected then
-                previousConfig.haircolor.r = value
+                previousConfig.haircolor.r = round(value[1] * 255)
+                previousConfig.haircolor.g = round(value[2] * 255)
+                previousConfig.haircolor.b = round(value[3] * 255)
             end
-            rom.ImGui.SameLine(); rom.ImGui.Text("R")
-
-            value, selected = rom.ImGui.SliderInt("###G2", previousConfig.haircolor.g, 0, 255, '%d%')
-            if selected then
-                previousConfig.haircolor.g = value
-            end
-            rom.ImGui.SameLine(); rom.ImGui.Text("G")
-
-            value, selected = rom.ImGui.SliderInt("###B2", previousConfig.haircolor.b, 0, 255, '%d%')
-            if selected then
-                previousConfig.haircolor.b = value
-            end
-            rom.ImGui.SameLine(); rom.ImGui.Text("B")
         end
         
         local value, checked = rom.ImGui.Checkbox("Ghost Arm", config.custom_arm_color)
@@ -179,12 +165,12 @@ function drawMenu()
         end
         
         if config.custom_arm_color then
-            local text_shifted = (text_hsv[1] + previousConfig.arm_hue/360) % 1
-            local r,g,b = rom.ImGui.ColorConvertHSVtoRGB(text_shifted,text_hsv[2],text_hsv[3])
+            local text_shifted = (arm_text_hsv[1] + previousConfig.arm_hue/360) % 1
+            local r,g,b = rom.ImGui.ColorConvertHSVtoRGB(text_shifted,arm_text_hsv[2],arm_text_hsv[3])
             rom.ImGui.PushStyleColor(rom.ImGuiCol.Text, r, g, b, 1 )
 
-            local back_shifted = (back_hsv[1] + previousConfig.arm_hue/360) % 1
-            r,g,b = rom.ImGui.ColorConvertHSVtoRGB(back_shifted,back_hsv[2],back_hsv[3])
+            local back_shifted = (arm_back_hsv[1] + previousConfig.arm_hue/360) % 1
+            r,g,b = rom.ImGui.ColorConvertHSVtoRGB(back_shifted,arm_back_hsv[2],arm_back_hsv[3])
             rom.ImGui.PushStyleColor(rom.ImGuiCol.FrameBg , r, g, b, 1)
             rom.ImGui.PushStyleColor(rom.ImGuiCol.FrameBgActive , r, g, b, 1)
             rom.ImGui.PushStyleColor(rom.ImGuiCol.FrameBgHovered , r, g, b, 1)
@@ -197,7 +183,57 @@ function drawMenu()
             rom.ImGui.SameLine(); rom.ImGui.Text("Hue")
         end
 
-        if config.custom_arm_color or config.custom_dress or config.custom_hair_color then
+        local value, checked = rom.ImGui.Checkbox("Feet", config.custom_feet_color)
+        if checked and value ~= previousConfig.custom_feet_color then
+            config.custom_feet_color = value
+            previousConfig.custom_feet_color = value
+        end
+
+        if config.custom_feet_color then
+            local text_shifted = (feet_text_hsv[1] + previousConfig.feet_hue/360) % 1
+            local r,g,b = rom.ImGui.ColorConvertHSVtoRGB(text_shifted, feet_text_hsv[2], feet_text_hsv[3])
+            rom.ImGui.PushStyleColor(rom.ImGuiCol.Text, r, g, b, 1 )
+
+            local back_shifted = (feet_back_hsv[1] + previousConfig.feet_hue/360) % 1
+            r,g,b = rom.ImGui.ColorConvertHSVtoRGB(back_shifted, feet_back_hsv[2], feet_back_hsv[3])
+            rom.ImGui.PushStyleColor(rom.ImGuiCol.FrameBg , r, g, b, 1)
+            rom.ImGui.PushStyleColor(rom.ImGuiCol.FrameBgActive , r, g, b, 1)
+            rom.ImGui.PushStyleColor(rom.ImGuiCol.FrameBgHovered , r, g, b, 1)
+
+            value, selected = rom.ImGui.SliderInt("###feethue", previousConfig.feet_hue, 0, 360, '%d%')
+            if selected then
+                previousConfig.feet_hue = value
+            end
+            rom.ImGui.PopStyleColor(4)
+            rom.ImGui.SameLine(); rom.ImGui.Text("Hue")
+        end
+
+        local value, checked = rom.ImGui.Checkbox("Crown", config.custom_crown_color)
+        if checked and value ~= previousConfig.custom_crown_color then
+            config.custom_crown_color = value
+            previousConfig.custom_crown_color = value
+        end
+
+        if config.custom_crown_color then
+            local text_shifted = (crown_text_hsv[1] + previousConfig.crown_hue/360) % 1
+            local r,g,b = rom.ImGui.ColorConvertHSVtoRGB(text_shifted, crown_text_hsv[2], crown_text_hsv[3])
+            rom.ImGui.PushStyleColor(rom.ImGuiCol.Text, r, g, b, 1 )
+
+            local back_shifted = (crown_back_hsv[1] + previousConfig.crown_hue/360) % 1
+            r,g,b = rom.ImGui.ColorConvertHSVtoRGB(back_shifted, crown_back_hsv[2], crown_back_hsv[3])
+            rom.ImGui.PushStyleColor(rom.ImGuiCol.FrameBg , r, g, b, 1)
+            rom.ImGui.PushStyleColor(rom.ImGuiCol.FrameBgActive , r, g, b, 1)
+            rom.ImGui.PushStyleColor(rom.ImGuiCol.FrameBgHovered , r, g, b, 1)
+
+            value, selected = rom.ImGui.SliderInt("###crownhue", previousConfig.crown_hue, 0, 360, '%d%')
+            if selected then
+                previousConfig.crown_hue = value
+            end
+            rom.ImGui.PopStyleColor(4)
+            rom.ImGui.SameLine(); rom.ImGui.Text("Hue")
+        end
+
+        if config.custom_arm_color or config.custom_dress or config.custom_hair_color or config.custom_feet_color or config.custom_crown_color then
             local clicked = rom.ImGui.Button("Apply")
             if clicked then
                 writeColors()
@@ -290,7 +326,11 @@ function LoadPreset(lastApplied)
         preset = mod.PresetTable["LastApplied"]
     end
     config.custom_arm_color = preset.Arm ~= nil
+    config.custom_feet_color = preset.Feet ~= nil
+    config.custom_crown_color = preset.Crown ~= nil
     config.arm_hue = (preset.Arm or {Hue = 0}).Hue
+    config.feet_hue = (preset.Feet or {Hue = 0}).Hue
+    config.crown_hue = (preset.Crown or {Hue = 0}).Hue
     config.custom_hair_color = preset.Hair ~= nil
     local hairLocal = (preset.Hair or {R=0,G=0,B=0})
     config.haircolor.r = hairLocal.R
@@ -314,9 +354,11 @@ function LoadPreset(lastApplied)
         config.custom_dress = false
     end
     if not lastApplied then presetNameBuffer = config.current_preset end
+    readColors()
 end
 
 function SavePreset(lastApplied)
+    writeColors()
     local preset = {
         Name = presetNameBuffer,
     }
@@ -326,6 +368,16 @@ function SavePreset(lastApplied)
     if config.custom_arm_color then
         preset.Arm = {
             Hue = config.arm_hue
+        }
+    end
+    if config.custom_feet_color then
+        preset.Feet = {
+            Hue = config.feet_hue
+        }
+    end
+    if config.custom_crown_color then
+        preset.Crown = {
+            Hue = config.crown_hue
         }
     end
     if config.custom_hair_color then

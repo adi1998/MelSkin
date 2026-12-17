@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [1.24.0] - 2026-12-17
+
 - Add laurel crown and feet hue customization for `Custom` skin builder.
 - Fix presets saving/loading being broken.
 
@@ -221,7 +223,8 @@
 
 - First version of the mod!
 
-[unreleased]: https://github.com/adi1998/MelSkin/compare/1.23.0...HEAD
+[unreleased]: https://github.com/adi1998/MelSkin/compare/1.24.0...HEAD
+[1.24.0]: https://github.com/adi1998/MelSkin/compare/1.23.0...1.24.0
 [1.23.0]: https://github.com/adi1998/MelSkin/compare/1.22.1...1.23.0
 [1.22.1]: https://github.com/adi1998/MelSkin/compare/1.22.0...1.22.1
 [1.22.0]: https://github.com/adi1998/MelSkin/compare/1.21.1...1.22.0

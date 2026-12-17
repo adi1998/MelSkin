@@ -49,11 +49,9 @@ Favorites are only available through the ingame menu.
 
 ## Color selector
 
-A color selector to allow setting any* dress and hair color. Only works with the ImGui menu (default toggle keybind: INSERT).
+A color selector to allow modifying various apects of the texture. Only works with the ImGui menu (default toggle keybind: INSERT).
 
-To activate, select `Custom` in the Dress drop-down and edit dress/hair colors and hit Apply. You can also use this menu to save/load presets.
-
-Note: If the ImGui interface is unresponsive, try disabling vsync and setting a framerate cap though the ingame settings menu.
+To activate, select `Custom` in the Dress drop-down and edit the color/hue of the components and hit Apply. You can also use this menu to save/load presets.
 
 <div style="display: flex; justify-content: space-between;">
   <img src="images/colorslider/1.png" alt="1" width="49.7%">

@@ -11,11 +11,13 @@
 mod.Player1Id = 40000
 mod.Player2Id = 39999
 
-mod.skinPackageList = {}
-table.insert(mod.skinPackageList, _PLUGIN.guid .. "zerp-MelSkin")
-table.insert(mod.skinPackageList, _PLUGIN.guid .. "zerp-MelSkinPortraits")
-table.insert(mod.skinPackageList, _PLUGIN.guid .. "zerp-MelSkinObstacles")
-table.insert(mod.skinPackageList, _PLUGIN.guid .. "zerp-MelSkinCustom")
+mod.skinPackageList = {
+    _PLUGIN.guid .. "zerp-MelSkin",
+    _PLUGIN.guid .. "zerp-MelSkinPortraits",
+    _PLUGIN.guid .. "zerp-MelSkinObstacles",
+    _PLUGIN.guid .. "zerp-MelSkinCustom",
+    "zerp-MelinoeZagreus"
+}
 
 function mod.GetCurrentDress()
     local costumes = game.GetHeroTraitValues("Costume")
@@ -118,12 +120,11 @@ modutil.mod.Path.Wrap("SetupCostume", function (base, skipCostume)
     else
         mod.Hero2 = game.CurrentRun.Hero
     end
-    local grannyTexture = mod.GetDressGrannyTexture(mod.GetCurrentDressConfig())
-    if game.CurrentRun.Hero.ObjectId == 39999 then
-        grannyTexture = mod.GetDressGrannyTexture(config.dress2)
-    end
-    if config.random_each_run then
-        grannyTexture = mod.GetDressGrannyTexture(mod.GetCurrentRunDress())
+    local modDressData = mod.GetModDressData()
+    local currentDress = (config.random_each_run and mod.GetCurrentRunDress()) or (game.CurrentRun.Hero.ObjectId == 39999 and config.dress2) or mod.GetCurrentDressConfig()
+    local grannyTexture = mod.GetDressGrannyTexture(currentDress)
+    if modDressData[currentDress] and modDressData[currentDress].SkipArachne then
+        skipCostume = true
     end
     if (not skipCostume) or game.MapState.BabyPolymorph then
         game.CostumeData.Costume_Default.GrannyTexture = grannyTexture
@@ -362,6 +363,10 @@ modutil.mod.Path.Wrap("SetupHeroObject", function (base, ...)
     if dress and modDressData[dress] and modDressData[dress].DisableMelArmGlow then
         game.StopAnimation({ Name = "MelArmGlow", DestinationId = game.CurrentRun.Hero.ObjectId })
     end
+    if dress and modDressData[dress] and modDressData[dress].GrannyModel then
+        game.SetThingProperty({Property = "GrannyModel", Value = modDressData[dress].GrannyModel, DestinationId = game.CurrentRun.Hero.ObjectId})
+        game.SetAnimation({Name = "MelinoeIdle", DestinationId = game.CurrentRun.Hero.ObjectId})
+    end
 end)
 
 modutil.mod.Path.Wrap("ArachneArmorApply", function (base, screen, args)
@@ -425,3 +430,14 @@ modutil.mod.Path.Wrap("GameStateInit", function (base, ...)
         return retval
     end)(base(...))
 end)
+
+function mod.ApplyCustomModel(dress)
+    local modDressData = mod.GetModDressData()
+    if modDressData[dress].GrannyModel then
+        game.SetThingProperty({Property = "GrannyModel", Value = modDressData[dress].GrannyModel, DestinationId = game.CurrentRun.Hero.ObjectId})
+    else
+        game.SetThingProperty({Property = "GrannyModel", Value = mod.GetCustomCharacterData().DefaultMesh or "Melinoe_Mesh", DestinationId = game.CurrentRun.Hero.ObjectId})
+    end
+    game.ApplyAllTraitWeapons(game.CurrentRun.Hero)
+    game.SetAnimation({Name = "MelinoeIdle", DestinationId = game.CurrentRun.Hero.ObjectId, CopyFromPrev = true})
+end

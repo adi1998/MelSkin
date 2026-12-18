@@ -208,6 +208,7 @@ function mod.DressMouseOverButton(button)
     else
         game.SetThingProperty({Property = "GrannyTexture", Value = dressGrannyTexture, DestinationId = mod.Player2Id})
     end
+    mod.ApplyCustomModel(button.Dress)
 
     game.GameState[_PLUGIN.guid .. "CostumeViewRecord"][mod.GetCurrentCharacter()][button.Dress] = true
 
@@ -222,6 +223,9 @@ function mod.DressMouseOffButton(button)
     local screen = button.Screen
     screen.SelectedItem = nil
 
+    local dress = config.random_each_run and mod.GetCurrentRunDress() or mod.GetCurrentDressConfig()
+    mod.ApplyCustomModel(dress)
+
     game.SetupCostume()
 end
 
@@ -233,6 +237,7 @@ function mod.SetDress(screen,button)
     end
     config.random_each_run = false
     game.SetupCostume()
+    mod.ApplyCustomModel(button.Dress)
     game.SetLightBarColor({ PlayerIndex = 1, Color = game.CurrentRun.Hero.LightBarColor or game.HeroData.LightBarColor })
     mod.DressSelectorReloadPage(screen)
 end
@@ -266,6 +271,10 @@ function mod.ToggleRandomDressSelection(screen, button)
         color = game.Color.Orange
     end
 	game.SetupCostume()
+
+    local dress = config.random_each_run and mod.GetCurrentRunDress() or mod.GetCurrentDressConfig()
+    mod.ApplyCustomModel(dress)
+
     game.SetLightBarColor({ PlayerIndex = 1, Color = game.CurrentRun.Hero.LightBarColor or game.HeroData.LightBarColor })
     game.ModifyTextBox({Id = button.Id, Color = color})
     mod.DressSelectorReloadPage(screen)

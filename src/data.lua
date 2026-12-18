@@ -228,6 +228,12 @@ mod.DressData = {
         LaurelCinderHue = 0.408,
         Color = {25, 70, 70, 255},
     },
+    Zagreus = {
+        GrannyTexture = "",
+        SkipArachne = true,
+        GrannyModel = "Melinoe_Zagreus_Mesh",
+        DisableMelArmGlow = true,
+    },
     None =
     {
         GrannyTexture = "",
@@ -253,6 +259,7 @@ mod.DressDisplayOrder = {
     "Murderrrrr",
     "Chaos",
     "Visage",
+    "Zagreus",
     "None",
     "Custom"
 }

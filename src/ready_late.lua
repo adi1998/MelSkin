@@ -70,3 +70,16 @@ modutil.mod.Path.Context.Wrap.Static("CloseUpgradeChoiceScreen", function (scree
         return base(args)
     end)
 end)
+
+modutil.mod.Path.Context.Env("SetPlayerDarkside", function ()
+    modutil.mod.Path.Wrap("SetThingProperty", function(base,args)
+        if not game.MapState.BabyPolymorph and args.Property == "GrannyTexture" then
+            local dress = config.random_each_run and mod.GetCurrentRunDress() or mod.GetCurrentDressConfig()
+            local modDressData = mod.GetModDressData()
+            if dress and modDressData[dress] and modDressData[dress].DarkSideGrannyTexture then
+                args.Value = modDressData[dress].DarkSideGrannyTexture
+            end
+        end
+        return base(args)
+    end)
+end)

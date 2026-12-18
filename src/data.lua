@@ -230,6 +230,7 @@ mod.DressData = {
     },
     Zagreus = {
         GrannyTexture = "",
+        DarkSideGrannyTexture = "zerp-MelSkin/ZagreusPast_DarkSide",
         SkipArachne = true,
         GrannyModel = "Melinoe_Zagreus_Mesh",
         DisableMelArmGlow = true,

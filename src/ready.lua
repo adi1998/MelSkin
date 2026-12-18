@@ -363,10 +363,7 @@ modutil.mod.Path.Wrap("SetupHeroObject", function (base, ...)
     if dress and modDressData[dress] and modDressData[dress].DisableMelArmGlow then
         game.StopAnimation({ Name = "MelArmGlow", DestinationId = game.CurrentRun.Hero.ObjectId })
     end
-    if dress and modDressData[dress] and modDressData[dress].GrannyModel then
-        game.SetThingProperty({Property = "GrannyModel", Value = modDressData[dress].GrannyModel, DestinationId = game.CurrentRun.Hero.ObjectId})
-        game.SetAnimation({Name = "MelinoeIdle", DestinationId = game.CurrentRun.Hero.ObjectId})
-    end
+    mod.ApplyCustomModel(dress)
 end)
 
 modutil.mod.Path.Wrap("ArachneArmorApply", function (base, screen, args)

@@ -235,6 +235,13 @@ mod.DressData = {
         GrannyModel = "Melinoe_Zagreus_Mesh",
         DisableMelArmGlow = true,
     },
+    Artemis = {
+        GrannyTexture = "",
+        DarkSideGrannyTexture = "zerp-MelSkin/ArtemisDream_Color",
+        SkipArachne = true,
+        GrannyModel = "Melinoe_Artemis_Mesh",
+        DisableMelArmGlow = true,
+    },
     None =
     {
         GrannyTexture = "",
@@ -261,6 +268,7 @@ mod.DressDisplayOrder = {
     "Chaos",
     "Visage",
     "Zagreus",
+    "Artemis",
     "None",
     "Custom"
 }

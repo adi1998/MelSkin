@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+- Add Artemis and Zagreus skins.
+
+### Dev
+
+- Add support for custom Dark Side skins
+
 ## [1.24.0] - 2026-12-17
 
 - Add laurel crown and feet hue customization for `Custom` skin builder.

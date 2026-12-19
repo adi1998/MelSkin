@@ -107,6 +107,7 @@ local function on_ready()
         end
     end
 
+    import 'memory_patches.lua'
     import 'presets.lua'
     import 'presets_reload.lua'
     import 'imgui.lua'
@@ -140,6 +141,7 @@ local function on_reload()
 
     if config.debug_reload == false then return end
 
+    import 'memory_patches.lua'
     import 'ponydata.lua'
     import 'data.lua'
     import 'setupdata.lua'

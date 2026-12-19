@@ -26,6 +26,17 @@ function round(num)
     return num >= 0 and math.floor(num + 0.5) or math.ceil(num - 0.5)
 end
 
+mod.OnRenderOnce = {}
+rom.gui.add_always_draw_imgui(function ()
+    if not game.IsEmpty(mod.OnRenderOnce) then
+        for key, value in pairs(mod.OnRenderOnce) do
+            local func, arg1, arg2, arg3 = table.unpack(value)
+            func(arg1, arg2, arg3)
+        end
+        mod.OnRenderOnce = {}
+    end
+end)
+
 rom.gui.add_imgui(function()
     if rom.ImGui.Begin("Dress Selector") then
         drawMenu()

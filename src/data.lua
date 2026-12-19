@@ -242,6 +242,13 @@ mod.DressData = {
         GrannyModel = "Melinoe_Artemis_Mesh",
         DisableMelArmGlow = true,
     },
+    ["Young Mel"] = {
+        GrannyTexture = "",
+        DarkSideGrannyTexture = "Models/Melinoe/YoungMelTransform_Color",
+        SkipArachne = true,
+        GrannyModel = "Melinoe_YoungMel_Mesh",
+        DisableMelArmGlow = true,
+    },
     None =
     {
         GrannyTexture = "",
@@ -269,6 +276,7 @@ mod.DressDisplayOrder = {
     "Visage",
     "Zagreus",
     "Artemis",
+    "Young Mel",
     "None",
     "Custom"
 }

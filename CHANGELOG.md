@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+- Cinders from Melinoe's laurel crown should now match their Custom hue (if any).
+- Improved crown hue color preview.
+
 ## [1.24.0] - 2026-12-17
 
 - Add laurel crown and feet hue customization for `Custom` skin builder.

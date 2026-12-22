@@ -33,7 +33,7 @@ end
 
 function mod.UpdateCustomLaurelHue(hue)
     for index, anim_id in ipairs(animationIds) do
-        if anim_id == 0 then
+        if anim_id == 0 then -- strings not yet interned or sjson hook failed
             break
         end
         local hash_ptr = rom.memory.allocate(4)

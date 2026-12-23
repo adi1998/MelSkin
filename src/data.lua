@@ -232,23 +232,42 @@ mod.DressData = {
         GrannyTexture = "",
         DarkSideGrannyTexture = "zerp-MelSkin/ZagreusPast_DarkSide",
         SkipArachne = true,
-        GrannyModel = "Melinoe_Zagreus_Mesh",
+        GrannyModel = "Zagreus_Melinoe_Mesh",
         DisableMelArmGlow = true,
     },
     Artemis = {
         GrannyTexture = "",
         DarkSideGrannyTexture = "zerp-MelSkin/ArtemisDream_Color",
         SkipArachne = true,
-        GrannyModel = "Melinoe_Artemis_Mesh",
+        GrannyModel = "Artemis_Melinoe_Mesh",
         DisableMelArmGlow = true,
     },
-    -- ["Young Mel"] = {
-    --     GrannyTexture = "",
-    --     DarkSideGrannyTexture = "Models/Melinoe/YoungMelTransform_Color",
-    --     SkipArachne = true,
-    --     GrannyModel = "Melinoe_YoungMel_Mesh",
-    --     DisableMelArmGlow = true,
-    -- },
+    Prometheus = {
+        GrannyTexture = "",
+        SkipArachne = true,
+        GrannyModel = "Prometheus_Melinoe_Mesh",
+        DisableMelArmGlow = true,
+    },
+    Skelly = {
+        GrannyTexture = "",
+        SkipArachne = true,
+        GrannyModel = "Skelly_Melinoe_Mesh",
+        DisableMelArmGlow = true,
+    },
+    ["Young Mel"] = {
+        GrannyTexture = "",
+        DarkSideGrannyTexture = "Models/Melinoe/YoungMelTransform_Color",
+        SkipArachne = true,
+        GrannyModel = "YoungMel_Melinoe_Mesh",
+        DisableMelArmGlow = true,
+    },
+    Hades = {
+        GrannyTexture = "",
+        -- DarkSideGrannyTexture = "Models/Melinoe/YoungMelTransform_Color",
+        SkipArachne = true,
+        GrannyModel = "Hades_Melinoe_Mesh",
+        DisableMelArmGlow = true,
+    },
     None =
     {
         GrannyTexture = "",
@@ -276,7 +295,10 @@ mod.DressDisplayOrder = {
     "Visage",
     "Zagreus",
     "Artemis",
-    -- "Young Mel",
+    "Prometheus",
+    "Skelly",
+    "Young Mel",
+    "Hades",
     "None",
     "Custom"
 }

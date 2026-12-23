@@ -8,6 +8,11 @@
 
 - Add support for custom Dark Side skins
 
+## [1.25.0] - 2026-12-20
+
+- Cinders from Melinoe's laurel crown should now match their Custom hue (if any).
+- Improved crown hue color preview.
+
 ## [1.24.0] - 2026-12-17
 
 - Add laurel crown and feet hue customization for `Custom` skin builder.
@@ -229,7 +234,8 @@
 
 - First version of the mod!
 
-[unreleased]: https://github.com/adi1998/MelSkin/compare/1.24.0...HEAD
+[unreleased]: https://github.com/adi1998/MelSkin/compare/1.25.0...HEAD
+[1.25.0]: https://github.com/adi1998/MelSkin/compare/1.24.0...1.25.0
 [1.24.0]: https://github.com/adi1998/MelSkin/compare/1.23.0...1.24.0
 [1.23.0]: https://github.com/adi1998/MelSkin/compare/1.22.1...1.23.0
 [1.22.1]: https://github.com/adi1998/MelSkin/compare/1.22.0...1.22.1

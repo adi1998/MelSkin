@@ -10,10 +10,15 @@ local arm_text_hsv = { 130/360, 56/100, 89/100 }
 local arm_back_hsv = { 160/360, 64/100, 38/100 }
 
 local feet_text_hsv = {25/360, 63/100, 0/100}
-local feet_back_hsv = {25/360, 63/100, 75/100}
+local feet_back_hsv = {25/360, 65/100, 80/100}
 
-local crown_text_hsv = {0/360, 95/100, 0/100}
-local crown_back_hsv = {36/360, 82/100, 78/100}
+local crown_back_hsv_list = {
+    {35/360, 82/100, 95/100},
+    {26/360, 88/100, 87/100},
+    {0/360, 95/100, 77/100},
+    {0/360, 95/100, 56/100},
+    {0/360, 92/100, 39/100},
+}
 
 local zoom = false
 
@@ -25,6 +30,17 @@ local custom_skin_build_status = ""
 function round(num)
     return num >= 0 and math.floor(num + 0.5) or math.ceil(num - 0.5)
 end
+
+mod.OnRenderOnce = {}
+rom.gui.add_always_draw_imgui(function ()
+    if not game.IsEmpty(mod.OnRenderOnce) then
+        for key, value in pairs(mod.OnRenderOnce) do
+            local func, arg1, arg2, arg3 = table.unpack(value)
+            func(arg1, arg2, arg3)
+        end
+        mod.OnRenderOnce = {}
+    end
+end)
 
 rom.gui.add_imgui(function()
     if rom.ImGui.Begin("Dress Selector") then
@@ -215,21 +231,23 @@ function drawMenu()
         end
 
         if config.custom_crown_color then
-            local text_shifted = (crown_text_hsv[1] + previousConfig.crown_hue/360) % 1
-            local r,g,b = rom.ImGui.ColorConvertHSVtoRGB(text_shifted, crown_text_hsv[2], crown_text_hsv[3])
-            rom.ImGui.PushStyleColor(rom.ImGuiCol.Text, r, g, b, 1 )
-
-            local back_shifted = (crown_back_hsv[1] + previousConfig.crown_hue/360) % 1
-            r,g,b = rom.ImGui.ColorConvertHSVtoRGB(back_shifted, crown_back_hsv[2], crown_back_hsv[3])
-            rom.ImGui.PushStyleColor(rom.ImGuiCol.FrameBg , r, g, b, 1)
-            rom.ImGui.PushStyleColor(rom.ImGuiCol.FrameBgActive , r, g, b, 1)
-            rom.ImGui.PushStyleColor(rom.ImGuiCol.FrameBgHovered , r, g, b, 1)
+            for index, hsv in ipairs(crown_back_hsv_list) do
+                local back_shifted = (hsv[1] + previousConfig.crown_hue/360) % 1
+                local r,g,b = rom.ImGui.ColorConvertHSVtoRGB(back_shifted, hsv[2], hsv[3])
+                rom.ImGui.PushStyleColor(rom.ImGuiCol.FrameBg , r, g, b, 1)
+                rom.ImGui.PushStyleColor(rom.ImGuiCol.FrameBgActive , r, g, b, 1)
+                rom.ImGui.PushStyleColor(rom.ImGuiCol.FrameBgHovered , r, g, b, 1)
+                rom.ImGui.SetNextItemWidth(50)
+                rom.ImGui.InputText("###crownpreview" .. index, "", 1)
+                rom.ImGui.SameLine()
+                rom.ImGui.PopStyleColor(3)
+            end
+            rom.ImGui.NewLine()
 
             value, selected = rom.ImGui.SliderInt("###crownhue", previousConfig.crown_hue, 0, 360, '%d%')
             if selected then
                 previousConfig.crown_hue = value
             end
-            rom.ImGui.PopStyleColor(4)
             rom.ImGui.SameLine(); rom.ImGui.Text("Hue")
         end
 

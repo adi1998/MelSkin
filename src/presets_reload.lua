@@ -38,6 +38,11 @@ function mod.ReadPresetsFromFile()
             touchFile:close()
         end
     end
+    if mod.PresetTable["LastApplied"] then
+        local crown = mod.PresetTable["LastApplied"].Crown or {Hue = 0}
+        local hue = crown.Hue
+        mod.UpdateCustomLaurelHue(hue/360)
+    end
 end
 
 function mod.WritePresetsToFile(lastApplied)
@@ -94,6 +99,7 @@ function mod.ReloadCustomTexture(lastApplied)
         game.UnloadPackages({Names = {_PLUGIN.guid .. "zerp-MelSkinCustom"}})
         game.LoadPackages({Names = {_PLUGIN.guid .. "zerp-MelSkinCustom"}})
     end
+    table.insert(mod.OnRenderOnce, table.pack(mod.UpdateCustomLaurelHue, config.custom_crown_color and config.crown_hue/360 or 0))
 end
 
 function mod.SetRandomCustomPreset()

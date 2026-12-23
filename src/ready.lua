@@ -392,7 +392,7 @@ modutil.mod.Path.Wrap("SetLightBarColor", function (base, args)
         local dress = mod.GetCurrentDress()
         local modDressData = mod.GetModDressData()
         local dressData = modDressData[dress]
-        local dressColor = dressData.Color
+        local dressColor = dressData and dressData.Color
         if dress == "Custom" then
             local preset = mod.PresetTable["LastApplied"] or mod.PresetTable["Default"]
             local presetDress = preset.Dress or mod.PresetTable["Default"].Dress

@@ -275,7 +275,8 @@ mod.DressData = {
     },
     Custom =
     {
-        GrannyTexture = "zerp-MelSkinCustom/custom"
+        GrannyTexture = "zerp-MelSkinCustom/custom",
+        LaurelCinderHue = 0,
     }
 }
 

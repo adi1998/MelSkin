@@ -2,11 +2,10 @@
 
 ## [Unreleased]
 
-- Add Artemis and Zagreus skins.
-
 ### Dev
 
-- Add support for custom Dark Side skins
+- Add support for Model swap skins.
+- Add support for custom Dark Side skins.
 
 ## [1.25.0] - 2026-12-20
 

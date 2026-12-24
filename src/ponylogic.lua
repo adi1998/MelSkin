@@ -281,6 +281,9 @@ function mod.ToggleRandomDressSelection(screen, button)
 end
 
 function mod.CloseDressSelector(screen)
+    if screen.SelectedItem then
+        mod.DressMouseOffButton(screen.SelectedItem)
+    end
     game.Destroy({Ids = {screen.ZoomLockId}})
     game.ShowCombatUI(screen.Name)
     game.SetConfigOption({ Name = "ExclusiveInteractGroup", Value = nil })

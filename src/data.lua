@@ -268,6 +268,24 @@ mod.DressData = {
         GrannyModel = "Hades_Melinoe_Mesh",
         DisableMelArmGlow = true,
     },
+    Nemesis = {
+        GrannyTexture = "",
+        SkipArachne = true,
+        GrannyModel = "Nemesis_Melinoe_Mesh",
+        DisableMelArmGlow = true,
+    },
+    Demeter = {
+        GrannyTexture = "",
+        SkipArachne = true,
+        GrannyModel = "Demeter_Melinoe_Mesh",
+        DisableMelArmGlow = true,
+    },
+    Assassin = {
+        GrannyTexture = "",
+        SkipArachne = true,
+        GrannyModel = "Assassin_Melinoe_Mesh",
+        DisableMelArmGlow = true,
+    },
     None =
     {
         GrannyTexture = "",
@@ -300,6 +318,9 @@ mod.DressDisplayOrder = {
     "Skelly",
     "Young Mel",
     "Hades",
+    "Nemesis",
+    "Demeter",
+    "Assassin",
     "None",
     "Custom"
 }

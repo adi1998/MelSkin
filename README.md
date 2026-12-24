@@ -1,6 +1,6 @@
 ## Mel Skin Selector
 
-Hades II mod allowing you to select a dress for Melinoe from one of Arachne's boons and some custom skins by burn and Aunuch.
+Hades II mod allowing you to select a dress for Melinoe from one of Arachne's boons and some custom skins by modding community members.
 
 Includes portrait replacements for the Arachne dresses with support for optional custom skin related portraits.
 

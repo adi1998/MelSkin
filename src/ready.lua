@@ -16,8 +16,6 @@ mod.skinPackageList = {
     _PLUGIN.guid .. "zerp-MelSkinPortraits",
     _PLUGIN.guid .. "zerp-MelSkinObstacles",
     _PLUGIN.guid .. "zerp-MelSkinCustom",
-    "zerp-MelinoeZagreus",
-    "zerp-MelinoeArtemis"
 }
 
 function mod.GetCurrentDress()

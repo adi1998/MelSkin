@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [1.26.0] - 2026-12-24
+
 ### Dev
 
 - Add support for Model swap skins.
@@ -233,7 +235,8 @@
 
 - First version of the mod!
 
-[unreleased]: https://github.com/adi1998/MelSkin/compare/1.25.0...HEAD
+[unreleased]: https://github.com/adi1998/MelSkin/compare/1.26.0...HEAD
+[1.26.0]: https://github.com/adi1998/MelSkin/compare/1.25.0...1.26.0
 [1.25.0]: https://github.com/adi1998/MelSkin/compare/1.24.0...1.25.0
 [1.24.0]: https://github.com/adi1998/MelSkin/compare/1.23.0...1.24.0
 [1.23.0]: https://github.com/adi1998/MelSkin/compare/1.22.1...1.23.0

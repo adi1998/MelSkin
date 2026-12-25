@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Fix crash when a mod that registers skins is removed/disabled while one of its skins are equipped.
+
 ## [1.26.0] - 2026-12-24
 
 ### Dev

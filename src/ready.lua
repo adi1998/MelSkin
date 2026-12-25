@@ -429,7 +429,7 @@ end)
 
 function mod.ApplyCustomModel(dress)
     local modDressData = mod.GetModDressData()
-    if modDressData[dress].GrannyModel then
+    if modDressData[dress] and modDressData[dress].GrannyModel then
         game.SetThingProperty({Property = "GrannyModel", Value = modDressData[dress].GrannyModel, DestinationId = game.CurrentRun.Hero.ObjectId})
     else
         game.SetThingProperty({Property = "GrannyModel", Value = mod.GetCustomCharacterData().DefaultMesh or "Melinoe_Mesh", DestinationId = game.CurrentRun.Hero.ObjectId})

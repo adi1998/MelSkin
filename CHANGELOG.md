@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Remove skins no longer present from the favorites list.
+
 ## [1.26.1] - 2026-12-25
 
 - Fix crash when a mod that registers skins is removed/disabled while one of its skins are equipped.

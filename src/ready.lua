@@ -427,6 +427,32 @@ modutil.mod.Path.Wrap("GameStateInit", function (base, ...)
     end)(base(...))
 end)
 
+modutil.mod.Path.Wrap("DoPatches", function (base, ...)
+    if game.GameState then
+        local i = 1
+        while i <= #game.GameState.ModFavoriteDressList do
+            local dress = game.GameState.ModFavoriteDressList[i]
+            if not mod.DressData[dress] then
+                game.RemoveIndexAndCollapse(game.GameState.ModFavoriteDressList, i)
+            else
+                i = i + 1
+            end
+        end
+        for characterName, _ in pairs(CharacterData) do
+            i = 1
+            while i < #game.GameState.CustomCharacterFavoriteDressList[characterName] do
+                local dress = game.GameState.CustomCharacterFavoriteDressList[characterName][i]
+                if not mod.GetModDressData()[dress] then
+                    game.RemoveIndexAndCollapse(game.GameState.CustomCharacterFavoriteDressList[characterName], i)
+                else
+                    i = i + 1
+                end
+            end
+        end
+    end
+    return base(...)
+end)
+
 function mod.ApplyCustomModel(dress)
     local modDressData = mod.GetModDressData()
     if modDressData[dress] and modDressData[dress].GrannyModel then

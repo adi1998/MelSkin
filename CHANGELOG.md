@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [1.26.1] - 2026-12-25
+
 - Fix crash when a mod that registers skins is removed/disabled while one of its skins are equipped.
 
 ## [1.26.0] - 2026-12-24
@@ -237,7 +239,8 @@
 
 - First version of the mod!
 
-[unreleased]: https://github.com/adi1998/MelSkin/compare/1.26.0...HEAD
+[unreleased]: https://github.com/adi1998/MelSkin/compare/1.26.1...HEAD
+[1.26.1]: https://github.com/adi1998/MelSkin/compare/1.26.0...1.26.1
 [1.26.0]: https://github.com/adi1998/MelSkin/compare/1.25.0...1.26.0
 [1.25.0]: https://github.com/adi1998/MelSkin/compare/1.24.0...1.25.0
 [1.24.0]: https://github.com/adi1998/MelSkin/compare/1.23.0...1.24.0

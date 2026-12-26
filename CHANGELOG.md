@@ -2,6 +2,7 @@
 
 ## [Unreleased]
 
+- Add pagination for the in-game menu.
 - Remove skins no longer present from the favorites list.
 - Equip default skin when an equipped skin is uninstalled.
 

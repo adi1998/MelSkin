@@ -139,6 +139,9 @@ local function on_reload()
     import 'presets_reload.lua'
     import 'obstacle_reload.lua'
 
+    import 'ponydata.lua'
+    import 'ponylogic.lua'
+    game.ScreenData.DressSelector = mod.DressScreenData.DressSelector
     if config.debug_reload == false then return end
 
     import 'memory_patches.lua'

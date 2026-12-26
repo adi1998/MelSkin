@@ -6,6 +6,12 @@ mod.DressScreenData = {
         RowStartX = -(game.ScreenCenterX * 0.65),
         RowStartY = -(game.ScreenCenterY * 0.5),
         BlockPause = true,
+        GamepadNavigation =
+        {
+            ExclusiveInteractGroup = "Combat_Menu_TraitTray",
+            FreeFormSelectStepDistance = 50,
+		    FreeFormSelectSuccessDistanceStep = 50,
+        },
         ComponentData = {
             DefaultGroup = "Combat_Menu_TraitTray_Backing",
             UseNativeScreenCenter = true,
@@ -31,54 +37,101 @@ mod.DressScreenData = {
                 },
 
                 Children = {
-
-                    RandomDressButton =
+                    SwitchPlayerButton =
                     {
-                        Name = "ButtonDefault",
-                        Group = "Combat_Menu_TraitTray",
-                        Scale = 1.2,
-                        ScaleX = 1.6,
-                        OffsetX = 0,
-                        OffsetY = 420,
-                        Text = "Randomize Dress Each Run",
-                        TextArgs =
-                        {
-                            FontSize = 22,
-                            Width = 720,
-                            Color = game.Color.White,
-                            Font = "P22UndergroundSCMedium",
-                            ShadowBlur = 0,
-                            ShadowColor = { 0, 0, 0, 1 },
-                            ShadowOffset = { 0, 2 },
-                            Justification = "Center"
-                        },
-                        Data = {
-                            OnPressedFunctionName = _PLUGIN.guid .. '.' .. 'ToggleRandomDressSelection',
-                            RandomButtonId = "RandomButtonId"
-                        },
-                    },
-
-                    CloseButton =
-                    {
-                        Graphic = "ButtonClose",
+                        Graphic = "ContextualActionButton",
                         GroupName = "Combat_Menu_TraitTray",
-                        Scale = 0.7,
-                        OffsetX = 0,
-                        OffsetY = 510,
+                        Alpha = 1,
+                        OffsetY = -420,
+                        OffsetX = -820,
                         Data =
                         {
-                            OnPressedFunctionName = _PLUGIN.guid .. '.' .. 'CloseDressSelector',
-                            ControlHotkeys = { "Cancel", },
+                            OnMouseOverFunctionName = "MouseOverContextualAction",
+                            OnMouseOffFunctionName = "MouseOffContextualAction",
+                            OnPressedFunctionName = _PLUGIN.guid .. "." .. "SwitchPlayer",
+                            ControlHotkeys = { "Reroll" },
+                        },
+                        Text = "{RR} Switch character",
+                        TextArgs = game.UIData.ContextualButtonFormatLeft,
+                    },
+                    PageLeft =
+                    {
+                        Graphic = "ButtonCodexUp",
+                        GroupName = "Combat_Menu_TraitTray",
+                        Angle = 90,
+                        Alpha = 1,
+                        OffsetY = -350,
+                        OffsetX = -908,
+                        InteractProperties =
+                        {
+                            FreeFormSelectOffsetX = -30,
+                            FreeFormSelectOffsetY = 330,
+                        },
+                        Data =
+                        {
+                            OnPressedFunctionName = _PLUGIN.guid .. "." .. "ScrollDressPageLeft",
+                            ControlHotkeys = { "MenuUp", },
+                        }
+                    },
+                    PageRight =
+                    {
+                        Graphic = "ButtonCodexDown",
+                        GroupName = "Combat_Menu_TraitTray",
+                        Angle = 90,
+                        Alpha = 1,
+                        OffsetY = -350,
+                        OffsetX = 600,
+                        InteractProperties =
+                        {
+                            FreeFormSelectOffsetX = 30,
+                            FreeFormSelectOffsetY = 330,
+                        },
+                        Data =
+                        {
+                            OnPressedFunctionName = _PLUGIN.guid .. "." .. "ScrollDressPageRight",
+                            ControlHotkeys = { "MenuDown", },
+                        }
+                    }
+                }
+            },
+
+            ActionBar = {
+                X = game.UIData.ContextualButtonXRight,
+                Y = game.UIData.ContextualButtonY,
+                BottomOffset = game.UIData.ContextualButtonBottomOffset + 40,
+                RightOffset = 100,
+                AutoAlignContextualButtons = true,
+                AutoAlignJustification = "Right",
+
+                ChildrenOrder =
+                {
+                    "CloseButton",
+                    "SelectButton",
+                    "RandomDressButton",
+                    "FavoriteButton",
+                    "ResetFavoriteButton",
+                },
+
+                Children =
+                {
+                    RandomDressButton =
+                    {
+                        Name = "ContextualActionButton",
+                        Group = "Combat_Menu_TraitTray",
+                        Text = "{MR} Randomize Dress Each Run",
+                        TextArgs = game.UIData.ContextualButtonFormatRight,
+                        Data = {
+                            OnMouseOverFunctionName = "MouseOverContextualAction",
+						    OnMouseOffFunctionName = "MouseOffContextualAction",
+                            OnPressedFunctionName = _PLUGIN.guid .. '.' .. 'ToggleRandomDressSelection',
+                            ControlHotkeys = { "MenuRight" },
                         },
                     },
-
                     SelectButton =
                     {
                         Graphic = "ContextualActionButton",
                         GroupName = "Combat_Menu_TraitTray",
                         Alpha = 1,
-                        OffsetY = 420,
-                        OffsetX = 440,
                         Data =
                         {
                             -- For display only
@@ -94,8 +147,6 @@ mod.DressScreenData = {
                         Graphic = "ContextualActionButton",
                         GroupName = "Combat_Menu_TraitTray",
                         Alpha = 1,
-                        OffsetY = 420,
-                        OffsetX = 805,
                         Data =
                         {
                             -- Hotkey only
@@ -113,8 +164,6 @@ mod.DressScreenData = {
                         Graphic = "ContextualActionButton",
                         GroupName = "Combat_Menu_TraitTray",
                         Alpha = 1,
-                        OffsetY = 420,
-                        OffsetX = -820,
                         Data =
                         {
                             OnMouseOverFunctionName = "MouseOverContextualAction",
@@ -123,42 +172,23 @@ mod.DressScreenData = {
                             ControlHotkeys = { "MenuLeft" },
                         },
                         Text = "{ML} Reset Favorites",
-                        TextArgs = game.UIData.ContextualButtonFormatLeft,
+                        TextArgs = game.UIData.ContextualButtonFormatRight,
                     },
-                    SelectAllFavoriteButton =
+                    CloseButton =
                     {
                         Graphic = "ContextualActionButton",
                         GroupName = "Combat_Menu_TraitTray",
                         Alpha = 1,
-                        OffsetY = 420,
-                        OffsetX = -530,
                         Data =
                         {
                             OnMouseOverFunctionName = "MouseOverContextualAction",
                             OnMouseOffFunctionName = "MouseOffContextualAction",
-                            OnPressedFunctionName = _PLUGIN.guid .. "." .. "FavoriteAll",
-                            ControlHotkeys = { "MenuRight" },
+                            OnPressedFunctionName = _PLUGIN.guid .. '.' .. 'CloseDressSelector',
+                            ControlHotkeys = { "Cancel", },
                         },
-                        Text = "{MR} Favorite All",
-                        TextArgs = game.UIData.ContextualButtonFormatLeft,
+                        Text = "{CN} Close",
+                        TextArgs = game.UIData.ContextualButtonFormatRight,
                     },
-                    SwitchPlayerButton =
-                    {
-                        Graphic = "ContextualActionButton",
-                        GroupName = "Combat_Menu_TraitTray",
-                        Alpha = 0,
-                        OffsetY = -420,
-                        OffsetX = -820,
-                        Data =
-                        {
-                            OnMouseOverFunctionName = "MouseOverContextualAction",
-                            OnMouseOffFunctionName = "MouseOffContextualAction",
-                            OnPressedFunctionName = _PLUGIN.guid .. "." .. "SwitchPlayer",
-                            ControlHotkeys = { "Reroll" },
-                        },
-                        Text = "{RR} Switch character",
-                        TextArgs = game.UIData.ContextualButtonFormatLeft,
-                    }
                 }
             }
         }

@@ -13,7 +13,8 @@ mod.Portraits =
     Portraits_Melinoe_PleasedFlushed_01 = true,
 }
 
-mod.DressData = {
+mod.DressData = mod.DressData or {}
+game.OverwriteTableKeys(mod.DressData, {
     Lavender =
     {
         BoonPortrait = true,
@@ -238,9 +239,9 @@ mod.DressData = {
         GrannyTexture = "zerp-MelSkinCustom/custom",
         LaurelCinderHue = 0,
     }
-}
+})
 
-mod.DressDisplayOrder = {
+mod.DressDisplayOrder = mod.DressDisplayOrder or {
     "Lavender" ,
     "Azure" ,
     "Emerald" ,

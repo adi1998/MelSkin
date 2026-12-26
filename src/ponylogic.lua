@@ -28,10 +28,6 @@ function mod.OpenDressSelector(source)
     end
     game.StopStatusAnimation(source)
 
-    if config.random_each_run then
-        screen.ComponentData.Background.Children.RandomDressButton.TextArgs.Color = game.Color.Orange
-    end
-
     game.OnScreenOpened(screen)
     game.HideCombatUI(screen.Name)
     game.CreateScreenFromData(screen, screen.ComponentData)
@@ -43,17 +39,15 @@ function mod.OpenDressSelector(source)
         local rowOffset = 100
         local columnOffset = 285
         local boonsPerRow = 5
-        local rowsPerPage = 7
+        local rowsPerPage = 6
         local rowIndex = math.floor(index / boonsPerRow)
         local pageIndex = math.floor(rowIndex / rowsPerPage)
         local offsetX = screen.RowStartX + columnOffset * (index % boonsPerRow) - 100
         local offsetY = screen.RowStartY + rowOffset * (rowIndex % rowsPerPage)
         index = index + 1
         screen.LastPage = pageIndex
-        if screen.DressList[pageIndex] == nil then
-            screen.DressList[pageIndex] = {}
-        end
-        table.insert(screen.DressList[pageIndex],{
+        screen.DressList[pageIndex] = screen.DressList[pageIndex] or {}
+        table.insert(screen.DressList[pageIndex], {
             index = index,
             pageIndex = pageIndex,
             offsetX = offsetX,
@@ -74,6 +68,10 @@ function mod.OpenDressSelector(source)
         game.UseableOn({ Id = components.SwitchPlayerButton.Id })
         game.ModifyTextBox({Id = components.Background.Id, Text = "Select Dress - Player " .. currentPlayer})
     end
+
+    local color = config.random_each_run and game.Color.Orange or game.Color.White
+    game.ModifyTextBox({Id = screen.Components.RandomDressButton.Id, Color = color})
+
     game.wait(0.1)
     game.SetConfigOption({ Name = "ExclusiveInteractGroup", Value = "Combat_Menu_TraitTray" })
     screen.KeepOpen = true
@@ -88,7 +86,7 @@ function mod.DressSelectorLoadPage(screen, args)
     local hero = mod["Hero" .. screen.dress_config_suffix] or {}
     hero[_PLUGIN.guid .. "RandomDressData"] = hero[_PLUGIN.guid .. "RandomDressData"] or {}
     if pageDress then
-        for i, dressButtonData in pairs(pageDress) do
+        for i, dressButtonData in ipairs(pageDress) do
             local teleportHere
             local dressKey = "DressKey" .. dressButtonData.index
             screen.Components[dressKey] = game.CreateScreenComponent({
@@ -185,7 +183,25 @@ function mod.DressSelectorLoadPage(screen, args)
             if teleportHere and not args.SkipCursorTeleport then
                 game.TeleportCursor({ DestinationId = screen.Components[dressKey].Id, ForceUseCheck = true})
             end
+            if args.TeleportToFirst and i == 1 then
+                game.TeleportCursor({ DestinationId = screen.Components[dressKey].Id, ForceUseCheck = true})
+            end
         end
+    end
+    if screen.CurrentPage == screen.LastPage then
+        game.SetAlpha({Fraction = 0, Id = screen.Components.PageRight.Id})
+        game.UseableOff({Id = screen.Components.PageRight.Id, ForceHighlightOff = true})
+    else
+        game.SetAlpha({Fraction = 1, Id = screen.Components.PageRight.Id})
+        game.UseableOn({Id = screen.Components.PageRight.Id})
+    end
+
+    if screen.CurrentPage == screen.FirstPage then
+        game.SetAlpha({Fraction = 0, Id = screen.Components.PageLeft.Id})
+        game.UseableOff({Id = screen.Components.PageLeft.Id, ForceHighlightOff = true})
+    else
+        game.SetAlpha({Fraction = 1, Id = screen.Components.PageLeft.Id})
+        game.UseableOn({Id = screen.Components.PageLeft.Id})
     end
 end
 
@@ -240,15 +256,10 @@ end
 
 function mod.DressSelectorReloadPage(screen, args)
     local ids = {}
+    local color = config.random_each_run and game.Color.Orange or game.Color.White
+    game.ModifyTextBox({Id = screen.Components.RandomDressButton.Id, Color = color})
     for i, component in pairs(screen.Components) do
-        if component.RandomButtonId == "RandomButtonId" then
-            screen.Components[i].Color = game.Color.White
-            if config.random_each_run then
-                screen.Components[i].Color = game.Color.Orange
-            end
-            game.ModifyTextBox({Id = screen.Components[i].Id, Color = screen.Components[i].Color})
-        end
-        if component.ToDestroy then
+        if component.ToDestroy and i ~= "PageRight" and i~="PageLeft" then
             table.insert(ids, component.Id)
         end
     end
@@ -472,4 +483,20 @@ function mod.SwitchPlayer(screen, button)
     game.Destroy({Ids = {screen.ZoomLockId}})
     mod.ApplyMenuZoom(screen, (newPlayer == 2 and 39999) or mod.Player1Id)
     mod.DressSelectorReloadPage(screen)
+end
+
+function mod.ScrollDressPageLeft(screen, button)
+    if screen.CurrentPage > screen.FirstPage then
+        screen.CurrentPage = screen.CurrentPage - 1
+        game.GenericScrollPresentation( screen, button )
+        mod.DressSelectorReloadPage(screen, {TeleportToFirst = true})
+    end
+end
+
+function mod.ScrollDressPageRight(screen, button)
+    if screen.CurrentPage < screen.LastPage then
+        screen.CurrentPage = screen.CurrentPage + 1
+        game.GenericScrollPresentation( screen, button )
+        mod.DressSelectorReloadPage(screen, {TeleportToFirst = true})
+    end
 end

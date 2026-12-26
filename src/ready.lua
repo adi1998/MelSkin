@@ -201,16 +201,13 @@ function mod.GetPortraitNameFromCostume(filename, name)
 end
 
 function mod.GetCurrentDressConfig(character)
-    local characterName = character or mod.GetCurrentCharacter()
-    game.GameState[_PLUGIN.guid .. "CurrentDressConfig"] = game.GameState[_PLUGIN.guid .. "CurrentDressConfig"] or {}
-    game.GameState[_PLUGIN.guid .. "CurrentDressConfig"][characterName] = game.GameState[_PLUGIN.guid .. "CurrentDressConfig"][characterName] or "None"
-    return game.GameState[_PLUGIN.guid .. "CurrentDressConfig"][characterName]
+    character = character or mod.GetCurrentCharacter()
+    return game.GameState[_PLUGIN.guid .. "CurrentDressConfig"][character]
 end
 
-function  mod.SetCurrentDressConfig(dressName)
-    local characterName = mod.GetCurrentCharacter()
-    game.GameState[_PLUGIN.guid .. "CurrentDressConfig"] = game.GameState[_PLUGIN.guid .. "CurrentDressConfig"] or {}
-    game.GameState[_PLUGIN.guid .. "CurrentDressConfig"][characterName] = dressName
+function  mod.SetCurrentDressConfig(dressName, character)
+    character = character or mod.GetCurrentCharacter()
+    game.GameState[_PLUGIN.guid .. "CurrentDressConfig"][character] = dressName
 end
 
 function mod.GetPortraitNameFromConfig(filename,name)
@@ -292,9 +289,6 @@ end
 
 modutil.mod.Path.Wrap("StartNewRun", function(base, prevRun, args)
     local retValue = base(prevRun,args)
-    for characterName, _ in pairs(CharacterData) do
-        game.GameState.CustomCharacterFavoriteDressList[characterName] = game.GameState.CustomCharacterFavoriteDressList[characterName] or {}
-    end
     if config.random_each_run then
         mod.SetRandomDress()
     else
@@ -414,40 +408,47 @@ end)
 modutil.mod.Path.Wrap("GameStateInit", function (base, ...)
     return (function (retval)
         if game.GameState then
+            game.GameState[_PLUGIN.guid .. "CurrentDressConfig"] = game.GameState[_PLUGIN.guid .. "CurrentDressConfig"] or {}
             game.GameState.CustomCharacterFavoriteDressList = game.GameState.CustomCharacterFavoriteDressList or {}
             game.GameState.ModFavoriteDressList = game.GameState.ModFavoriteDressList or {}
             game.GameState[_PLUGIN.guid .. "CostumeViewRecord"] = game.GameState[_PLUGIN.guid .. "CostumeViewRecord"] or {}
             for characterName, _ in pairs(CharacterData) do
+                game.GameState[_PLUGIN.guid .. "CurrentDressConfig"][characterName] = game.GameState[_PLUGIN.guid .. "CurrentDressConfig"][characterName] or "None"
                 game.GameState[_PLUGIN.guid .. "CostumeViewRecord"][characterName] = game.GameState[_PLUGIN.guid .. "CostumeViewRecord"][characterName] or {}
                 game.GameState.CustomCharacterFavoriteDressList[characterName] = game.GameState.CustomCharacterFavoriteDressList[characterName] or {}
             end
+            game.GameState[_PLUGIN.guid .. "CurrentDressConfig"]["Default"] = game.GameState[_PLUGIN.guid .. "CurrentDressConfig"]["Default"] or "None"
             game.GameState[_PLUGIN.guid .. "CostumeViewRecord"]["Default"] = game.GameState[_PLUGIN.guid .. "CostumeViewRecord"]["Default"] or {}
         end
         return retval
     end)(base(...))
 end)
 
+function RemoveItemsNotInLookup(items, lookup)
+    local i = 1
+    while i < #items do
+        local item = items[i]
+        if not lookup[item] then
+            game.RemoveIndexAndCollapse(items, i)
+        else
+            i = i + 1
+        end
+    end
+end
+
 modutil.mod.Path.Wrap("DoPatches", function (base, ...)
     if game.GameState then
-        local i = 1
-        while i <= #game.GameState.ModFavoriteDressList do
-            local dress = game.GameState.ModFavoriteDressList[i]
-            if not mod.DressData[dress] then
-                game.RemoveIndexAndCollapse(game.GameState.ModFavoriteDressList, i)
-            else
-                i = i + 1
+        RemoveItemsNotInLookup(game.GameState.ModFavoriteDressList, mod.DressData)
+        for characterName, characterData in pairs(CharacterData) do
+            RemoveItemsNotInLookup(game.GameState.CustomCharacterFavoriteDressList[characterName], characterData.DressData)
+            local dress = mod.GetCurrentDressConfig(characterName)
+            if not characterData.DressData[dress] then
+                mod.SetCurrentDressConfig("None", characterName)
             end
         end
-        for characterName, _ in pairs(CharacterData) do
-            i = 1
-            while i < #game.GameState.CustomCharacterFavoriteDressList[characterName] do
-                local dress = game.GameState.CustomCharacterFavoriteDressList[characterName][i]
-                if not mod.GetModDressData()[dress] then
-                    game.RemoveIndexAndCollapse(game.GameState.CustomCharacterFavoriteDressList[characterName], i)
-                else
-                    i = i + 1
-                end
-            end
+        local dress = mod.GetCurrentDressConfig("Default")
+        if not mod.DressData[dress] then
+            mod.SetCurrentDressConfig("None", "Default")
         end
     end
     return base(...)

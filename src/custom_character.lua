@@ -55,8 +55,7 @@ public.RegisterCustomCharacter = function (characterName, dressData, dressOrder,
         DefaultMesh = default_mesh,
     }
     if game.GameState then
-        game.GameState[_PLUGIN.guid .. "CostumeViewRecord"][internalCharacterName] = game.GameState[_PLUGIN.guid .. "CostumeViewRecord"][internalCharacterName] or {}
-        game.GameState.CustomCharacterFavoriteDressList[internalCharacterName] = game.GameState.CustomCharacterFavoriteDressList[internalCharacterName] or {}
+        rom.log.warning("character registration done too late. Registration needs to happen before save load.")
     end
 end
 

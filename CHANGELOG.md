@@ -3,6 +3,7 @@
 ## [Unreleased]
 
 - Remove skins no longer present from the favorites list.
+- Equip default skin when an equipped skin is uninstalled.
 
 ## [1.26.1] - 2026-12-25
 

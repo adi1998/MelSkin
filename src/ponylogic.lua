@@ -32,10 +32,6 @@ function mod.OpenDressSelector(source)
         screen.ComponentData.Background.Children.RandomDressButton.TextArgs.Color = game.Color.Orange
     end
 
-    for characterName, _ in pairs(CharacterData) do
-        game.GameState.CustomCharacterFavoriteDressList[characterName] = game.GameState.CustomCharacterFavoriteDressList[characterName] or {}
-    end
-
     game.OnScreenOpened(screen)
     game.HideCombatUI(screen.Name)
     game.CreateScreenFromData(screen, screen.ComponentData)

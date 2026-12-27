@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Hide Switch Character button when coop is not installed.
+
 ## [1.27.0] - 2026-12-27
 
 - Saved presets can now show up in the in-game menu.

@@ -41,7 +41,7 @@ mod.DressScreenData = {
                     {
                         Graphic = "ContextualActionButton",
                         GroupName = "Combat_Menu_TraitTray",
-                        Alpha = 1,
+                        Alpha = 0,
                         OffsetY = -420,
                         OffsetX = -820,
                         Data =

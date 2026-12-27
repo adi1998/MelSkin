@@ -56,23 +56,25 @@ function mod.OpenDressSelector(source)
         })
     end
 
-    for presetName, presetData in pairs(mod.PresetTable) do
-        if presetName ~= "Default" and presetName ~= "LastApplied" then
-            local rowIndex = math.floor(index / boonsPerRow)
-            local pageIndex = math.floor(rowIndex / rowsPerPage)
-            local offsetX = screen.RowStartX + columnOffset * (index % boonsPerRow) - 100
-            local offsetY = screen.RowStartY + rowOffset * (rowIndex % rowsPerPage)
-            index = index + 1
-            screen.LastPage = pageIndex
-            screen.DressList[pageIndex] = screen.DressList[pageIndex] or {}
-            table.insert(screen.DressList[pageIndex], {
-                index = index,
-                pageIndex = pageIndex,
-                offsetX = offsetX,
-                offsetY = offsetY,
-                key = presetName,
-                preset = true,
-            })
+    if mod.GetCurrentCharacter() == "Default" then
+        for presetName, presetData in pairs(mod.PresetTable) do
+            if presetName ~= "Default" and presetName ~= "LastApplied" then
+                local rowIndex = math.floor(index / boonsPerRow)
+                local pageIndex = math.floor(rowIndex / rowsPerPage)
+                local offsetX = screen.RowStartX + columnOffset * (index % boonsPerRow) - 100
+                local offsetY = screen.RowStartY + rowOffset * (rowIndex % rowsPerPage)
+                index = index + 1
+                screen.LastPage = pageIndex
+                screen.DressList[pageIndex] = screen.DressList[pageIndex] or {}
+                table.insert(screen.DressList[pageIndex], {
+                    index = index,
+                    pageIndex = pageIndex,
+                    offsetX = offsetX,
+                    offsetY = offsetY,
+                    key = presetName,
+                    preset = true,
+                })
+            end
         end
     end
 

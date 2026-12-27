@@ -458,8 +458,17 @@ function mod.ApplyCustomModel(dress)
     local currentModel = game.GetThingDataValue({ Id = game.CurrentRun.Hero.ObjectId, Property = "GrannyModel" })
     local newModel = modDressData[dress] and modDressData[dress].GrannyModel or mod.GetCustomCharacterData().DefaultMesh or "Melinoe_Mesh"
     if newModel ~= currentModel then
-        game.SetThingProperty({Property = "GrannyModel", Value = newModel, DestinationId = game.CurrentRun.Hero.ObjectId})
+        game.SetThingProperty({Property = "GrannyModel", Value = newModel, DestinationId = game.CurrentRun.Hero.ObjectId, [_PLUGIN.guid .. "SkipGrannyModelSwap"] = true})
     end
     game.ApplyAllTraitWeapons(game.CurrentRun.Hero)
     game.SetAnimation({Name = "MelinoeIdle", DestinationId = game.CurrentRun.Hero.ObjectId, CopyFromPrev = true})
 end
+
+modutil.mod.Path.Wrap("SetThingProperty", function (base, args)
+    args = args or {}
+    if not args[_PLUGIN.guid .. "SkipGrannyModelSwap"] and args.Value == "Melinoe_Mesh" and args.Property == "GrannyModel" and args.DestinationId == game.CurrentRun.Hero.ObjectId then
+        local dress = config.random_each_run and mod.GetCurrentRunDress() or mod.GetCurrentDressConfig()
+        return mod.ApplyCustomModel(dress)
+    end
+    return base(args)
+end)

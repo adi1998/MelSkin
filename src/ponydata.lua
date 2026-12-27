@@ -121,8 +121,6 @@ mod.DressScreenData = {
                         Text = "{MR} Randomize Dress Each Run",
                         TextArgs = game.UIData.ContextualButtonFormatRight,
                         Data = {
-                            OnMouseOverFunctionName = "MouseOverContextualAction",
-						    OnMouseOffFunctionName = "MouseOffContextualAction",
                             OnPressedFunctionName = _PLUGIN.guid .. '.' .. 'ToggleRandomDressSelection',
                             ControlHotkeys = { "MenuRight" },
                         },

@@ -135,7 +135,6 @@ modutil.mod.Path.Wrap("SetupCostume", function (base, skipCostume)
     local dress = mod.GetCurrentDress()
     mod.SetupExtraAnimations(dress)
 
-    local modDressData = mod.GetModDressData()
     if modDressData[dress] and modDressData[dress].Outline then
         local outlineData = modDressData[dress].Outline
         outlineData.Id = game.CurrentRun.Hero.ObjectId
@@ -456,10 +455,10 @@ end)
 
 function mod.ApplyCustomModel(dress)
     local modDressData = mod.GetModDressData()
-    if modDressData[dress] and modDressData[dress].GrannyModel then
-        game.SetThingProperty({Property = "GrannyModel", Value = modDressData[dress].GrannyModel, DestinationId = game.CurrentRun.Hero.ObjectId})
-    else
-        game.SetThingProperty({Property = "GrannyModel", Value = mod.GetCustomCharacterData().DefaultMesh or "Melinoe_Mesh", DestinationId = game.CurrentRun.Hero.ObjectId})
+    local currentModel = game.GetThingDataValue({ Id = game.CurrentRun.Hero.ObjectId, Property = "GrannyModel" })
+    local newModel = modDressData[dress] and modDressData[dress].GrannyModel or mod.GetCustomCharacterData().DefaultMesh or "Melinoe_Mesh"
+    if newModel ~= currentModel then
+        game.SetThingProperty({Property = "GrannyModel", Value = newModel, DestinationId = game.CurrentRun.Hero.ObjectId})
     end
     game.ApplyAllTraitWeapons(game.CurrentRun.Hero)
     game.SetAnimation({Name = "MelinoeIdle", DestinationId = game.CurrentRun.Hero.ObjectId, CopyFromPrev = true})

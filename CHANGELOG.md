@@ -2,9 +2,12 @@
 
 ## [Unreleased]
 
+- Saved presets can now show up in the in-game menu.
 - Add pagination for the in-game menu.
 - Remove skins no longer present from the favorites list.
 - Equip default skin when an equipped skin is uninstalled.
+- Fix model skins not applying correctly from ImGui.
+
 
 ## [1.26.1] - 2026-12-25
 

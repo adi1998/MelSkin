@@ -103,6 +103,7 @@ function drawMenu()
                     previousConfig.dress = dressName
                     config.random_each_run = false
                     game.SetupCostume()
+                    mod.ApplyCustomModel(dressName)
                     game.SetLightBarColor({ PlayerIndex = 1, Color = game.CurrentRun.Hero.LightBarColor or game.HeroData.LightBarColor })
                 end
                 rom.ImGui.SetItemDefaultFocus()
@@ -255,7 +256,7 @@ function drawMenu()
             local clicked = rom.ImGui.Button("Apply")
             if clicked then
                 writeColors()
-                game.thread(mod.ReloadCustomTexture, cdress)
+                game.thread(mod.ReloadCustomTexture)
                 SavePreset(true)
                 game.SetLightBarColor({ PlayerIndex = 1, Color = game.CurrentRun.Hero.LightBarColor or game.HeroData.LightBarColor })
             end
@@ -317,6 +318,8 @@ function drawMenu()
         config.random_each_run = value
         previousConfig.random_each_run = value
         game.SetupCostume()
+        local dress = value and mod.GetCurrentRunDress() or mod.GetCurrentDressConfig()
+        mod.ApplyCustomModel(dress)
         game.SetLightBarColor({ PlayerIndex = 1, Color = game.CurrentRun.Hero.LightBarColor or game.HeroData.LightBarColor })
     end
 

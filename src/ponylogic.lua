@@ -33,13 +33,13 @@ function mod.OpenDressSelector(source)
     game.CreateScreenFromData(screen, screen.ComponentData)
 
     local index = 0
+    local rowOffset = 100
+    local columnOffset = 285
+    local boonsPerRow = 5
+    local rowsPerPage = 6
     screen.DressList = {}
     local modDressDisplayOrder = mod.GetModDressDataOrder()
     for _, dressName in ipairs(modDressDisplayOrder) do
-        local rowOffset = 100
-        local columnOffset = 285
-        local boonsPerRow = 5
-        local rowsPerPage = 6
         local rowIndex = math.floor(index / boonsPerRow)
         local pageIndex = math.floor(rowIndex / rowsPerPage)
         local offsetX = screen.RowStartX + columnOffset * (index % boonsPerRow) - 100
@@ -54,6 +54,26 @@ function mod.OpenDressSelector(source)
             offsetY = offsetY,
             key = dressName
         })
+    end
+
+    for presetName, presetData in pairs(mod.PresetTable) do
+        if presetName ~= "Default" and presetName ~= "LastApplied" then
+            local rowIndex = math.floor(index / boonsPerRow)
+            local pageIndex = math.floor(rowIndex / rowsPerPage)
+            local offsetX = screen.RowStartX + columnOffset * (index % boonsPerRow) - 100
+            local offsetY = screen.RowStartY + rowOffset * (rowIndex % rowsPerPage)
+            index = index + 1
+            screen.LastPage = pageIndex
+            screen.DressList[pageIndex] = screen.DressList[pageIndex] or {}
+            table.insert(screen.DressList[pageIndex], {
+                index = index,
+                pageIndex = pageIndex,
+                offsetX = offsetX,
+                offsetY = offsetY,
+                key = presetName,
+                preset = true,
+            })
+        end
     end
 
     mod.ApplyMenuZoom(screen)
@@ -107,6 +127,7 @@ function mod.DressSelectorLoadPage(screen, args)
             screen.Components[dressKey].Dress = dressButtonData.key
             screen.Components[dressKey].Index = dressButtonData.index
             screen.Components[dressKey].Screen = screen
+            screen.Components[dressKey].Preset = dressButtonData.preset
 
             if mod.CheckDressInFavorite(dressButtonData.key) then
                 local icon = {
@@ -214,13 +235,17 @@ function mod.DressMouseOverButton(button)
     screen.SelectedItem = button
 
 	-- update just for preview
-    local dressGrannyTexture = mod.GetDressGrannyTexture(button.Dress)
+    local dress = button.Dress
+    if button.Preset then
+        dress = "Custom"
+    end
+    local dressGrannyTexture = mod.GetDressGrannyTexture(dress)
     if screen.dress_config_suffix == "" then
         game.SetThingProperty({Property = "GrannyTexture", Value = dressGrannyTexture, DestinationId = mod.Player1Id})
     else
         game.SetThingProperty({Property = "GrannyTexture", Value = dressGrannyTexture, DestinationId = mod.Player2Id})
     end
-    mod.ApplyCustomModel(button.Dress)
+    mod.ApplyCustomModel(dress)
 
     game.GameState[_PLUGIN.guid .. "CostumeViewRecord"][mod.GetCurrentCharacter()][button.Dress] = true
 
@@ -242,8 +267,17 @@ function mod.DressMouseOffButton(button)
 end
 
 function mod.SetDress(screen,button)
+    local dress = button.Dress
+    if button.Preset then
+        dress = "Custom"
+        config.current_preset = button.Dress
+        LoadPreset()
+        writeColors()
+        game.thread(mod.ReloadCustomTexture)
+        SavePreset(true)
+    end
     if screen.dress_config_suffix == "" then
-        mod.SetCurrentDressConfig(button.Dress)
+        mod.SetCurrentDressConfig(dress)
     elseif screen.dress_config_suffix == "1" then
         config["dress" .. screen.dress_config_suffix] = button.Dress
     end
@@ -307,7 +341,7 @@ function mod.CloseDressSelector(screen)
 end
 
 function mod.ToggleFavriteDressSelection(screen, button)
-    if screen.SelectedItem == nil then
+    if not screen.SelectedItem or screen.SelectedItem.Preset then
         return
     end
     local dressName = screen.SelectedItem.Dress

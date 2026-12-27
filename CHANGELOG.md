@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [1.27.0] - 2026-12-27
+
 - Saved presets can now show up in the in-game menu.
 - Add pagination for the in-game menu.
 - Remove skins no longer present from the favorites list.
@@ -246,7 +248,8 @@
 
 - First version of the mod!
 
-[unreleased]: https://github.com/adi1998/MelSkin/compare/1.26.1...HEAD
+[unreleased]: https://github.com/adi1998/MelSkin/compare/1.27.0...HEAD
+[1.27.0]: https://github.com/adi1998/MelSkin/compare/1.26.1...1.27.0
 [1.26.1]: https://github.com/adi1998/MelSkin/compare/1.26.0...1.26.1
 [1.26.0]: https://github.com/adi1998/MelSkin/compare/1.25.0...1.26.0
 [1.25.0]: https://github.com/adi1998/MelSkin/compare/1.24.0...1.25.0

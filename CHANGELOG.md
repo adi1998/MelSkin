@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [1.27.1] - 2026-12-30
+
 - Hide Switch Character button when coop is not installed.
 - Fix skins that use both GrannyModel and GrannyTexture.
 - Custom presets are colored Violet to better differentiate them from regular skins.
@@ -252,7 +254,8 @@
 
 - First version of the mod!
 
-[unreleased]: https://github.com/adi1998/MelSkin/compare/1.27.0...HEAD
+[unreleased]: https://github.com/adi1998/MelSkin/compare/1.27.1...HEAD
+[1.27.1]: https://github.com/adi1998/MelSkin/compare/1.27.0...1.27.1
 [1.27.0]: https://github.com/adi1998/MelSkin/compare/1.26.1...1.27.0
 [1.26.1]: https://github.com/adi1998/MelSkin/compare/1.26.0...1.26.1
 [1.26.0]: https://github.com/adi1998/MelSkin/compare/1.25.0...1.26.0

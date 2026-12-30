@@ -3,6 +3,8 @@
 ## [Unreleased]
 
 - Hide Switch Character button when coop is not installed.
+- Fix skins that use both GrannyModel and GrannyTexture.
+- Presets are colored Violet to better differentiate them.
 
 ## [1.27.0] - 2026-12-27
 

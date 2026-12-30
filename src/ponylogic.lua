@@ -150,7 +150,7 @@ function mod.DressSelectorLoadPage(screen, args)
                 OffsetY = dressButtonData.offsetY
             })
             local text = dressButtonData.key
-            local color = game.Color.White
+            local color = dressButtonData.preset and game.Color.DarkViolet or game.Color.White
             if screen.dress_config_suffix == "" then
                 if mod.GetCurrentDressConfig() == text and config.random_each_run == false then
                     teleportHere = true

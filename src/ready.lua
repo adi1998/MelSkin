@@ -122,11 +122,11 @@ modutil.mod.Path.Wrap("SetupCostume", function (base, skipCostume)
     local modDressData = mod.GetModDressData()
     local currentDress = (config.random_each_run and mod.GetCurrentRunDress()) or (game.CurrentRun.Hero.ObjectId == 39999 and config.dress2) or mod.GetCurrentDressConfig()
     local grannyTexture = mod.GetDressGrannyTexture(currentDress)
-    if modDressData[currentDress] and modDressData[currentDress].SkipArachne then
-        skipCostume = true
-    end
     if (not skipCostume) or game.MapState.BabyPolymorph then
         game.CostumeData.Costume_Default.GrannyTexture = grannyTexture
+    end
+    if modDressData[currentDress] and modDressData[currentDress].SkipArachne then
+        skipCostume = true
     end
     base(skipCostume)
     game.CostumeData.Costume_Default.GrannyTexture = ""
